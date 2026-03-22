@@ -1,0 +1,10 @@
+services:
+  claude-worker:
+    build: .
+    image: ghcr.io/gtkeller/claude-worker:latest
+    container_name: claude-worker
+    environment:
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - GH_TOKEN=${GH_TOKEN}
+      - REPO_URL=${WORKER_REPO_URL}
+    restart: unless-stopped
