@@ -12,18 +12,23 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && apt-get update && apt-get install -y gh \
     && rm -rf /var/lib/apt/lists/*
 
+# Create non-root user
+RUN useradd -m -s /bin/bash claude
+
 # Install Bun (required for Claude Code channel plugins)
-RUN curl -fsSL https://bun.sh/install | bash
-ENV PATH="/root/.bun/bin:${PATH}"
+RUN su claude -c "curl -fsSL https://bun.sh/install | bash"
+ENV PATH="/home/claude/.bun/bin:${PATH}"
 
 # Install Claude Code CLI globally
 RUN npm install -g @anthropic-ai/claude-code@2.1.81
 
 # Set working directory
+RUN mkdir -p /workspace && chown claude:claude /workspace
 WORKDIR /workspace
 
 # Copy the startup script
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
+USER claude
 ENTRYPOINT ["/entrypoint.sh"]
