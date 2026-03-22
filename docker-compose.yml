@@ -7,4 +7,5 @@ services:
       - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
       - GH_TOKEN=${GH_TOKEN}
       - REPO_URL=${WORKER_REPO_URL}
+      - DISCORD_BOT_TOKEN=${DISCORD_BOT_TOKEN:-}
     restart: unless-stopped

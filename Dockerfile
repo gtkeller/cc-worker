@@ -16,7 +16,7 @@ RUN curl -fsSL https://bun.sh/install | bash
 ENV PATH="/root/.bun/bin:${PATH}"
 
 # Install Claude Code CLI globally
-RUN npm install -g @anthropic-ai/claude-code
+RUN npm install -g @anthropic-ai/claude-code@2.1.81
 
 # Set working directory
 WORKDIR /workspace
@@ -24,10 +24,5 @@ WORKDIR /workspace
 # Copy the startup script
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
-
-# Environment variables (to be passed at runtime)
-ENV CLAUDE_CODE_OAUTH_TOKEN=""
-ENV GH_TOKEN=""
-ENV REPO_URL=""
 
 ENTRYPOINT ["/entrypoint.sh"]

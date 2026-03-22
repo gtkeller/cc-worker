@@ -1,5 +1,5 @@
 #!/bin/bash
-set -e
+set -euo pipefail
 
 # Validate required env vars
 if [ -z "$GH_TOKEN" ] || [ -z "$REPO_URL" ]; then
@@ -23,7 +23,7 @@ if [ -z "$(ls -A /workspace)" ]; then
     git clone "https://github.com/${REPO_URL}.git" .
 else
     echo "Repo already exists, pulling latest..."
-    git pull
+    git pull --ff-only
 fi
 
 # Configure git identity for PRs
@@ -33,7 +33,7 @@ git config user.name "Claude Worker"
 # Start Claude Code with dangerously skip permissions (safe inside Docker sandbox)
 # and Discord channel for remote control
 # If DISCORD_BOT_TOKEN is not set, keep container alive for initial setup
-if [ -z "$DISCORD_BOT_TOKEN" ]; then
+if [ -z "${DISCORD_BOT_TOKEN:-}" ]; then
     echo "DISCORD_BOT_TOKEN not set. Container is ready for Discord setup."
     echo "Attach to this container and run: claude --allow-dangerously-skip-permissions"
     echo "Then run /discord:configure <bot-token> and /discord:access pair <code>"
