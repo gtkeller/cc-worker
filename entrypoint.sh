@@ -15,8 +15,7 @@ fi
 # Configure git to use the token for auth
 git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "https://github.com/"
 
-# Configure gh CLI auth
-echo "$GH_TOKEN" | gh auth login --with-token
+# GH_TOKEN env var is automatically used by gh CLI — no explicit login needed
 
 # Clone the repo if the directory is empty
 if [ -z "$(ls -A /workspace)" ]; then
