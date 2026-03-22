@@ -3,6 +3,7 @@ FROM node:22-bookworm-slim
 
 # Install system dependencies (Git, GH CLI, etc.)
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
     git \
     curl \
     unzip \
